@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feel What Food Does</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ─────────────────────────────── LANDING ─────────────────────────────── -->
+  <section id="screen-landing" class="screen active">
+    <div class="landing-inner">
+      <div class="leaf-accent top-left"></div>
+      <div class="leaf-accent bottom-right"></div>
+      <p class="eyebrow">a body awareness journal</p>
+      <h1>Feel What<br /><em>Food Does</em></h1>
+      <p class="subtitle">
+        Most of us eat for taste, habit, or comfort.<br />
+        This app helps you also hear what your body says back.
+      </p>
+      <button class="btn-primary" onclick="App.goTo('screen-step1')">Begin →</button>
+      <p class="already-started" id="js-already-started" style="display:none">
+        <a href="#" onclick="App.goTo('screen-dashboard');return false;">Continue where I left off</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── STEP 1: FOOD INTAKE ─────────────────── -->
+  <section id="screen-step1" class="screen">
+    <div class="card-screen">
+      <div class="step-badge">Step 1 of 3</div>
+      <h2>Your Current Eating</h2>
+      <p class="card-desc">No judgement — just a snapshot of where you are now.</p>
+
+      <div class="question-block">
+        <label>How often do you eat sugary foods or drinks?</label>
+        <div class="radio-group" data-name="sugar">
+          <button class="radio-btn" data-value="3">Daily</button>
+          <button class="radio-btn" data-value="2">A few times/week</button>
+          <button class="radio-btn" data-value="1">Rarely</button>
+          <button class="radio-btn" data-value="0">Almost never</button>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <label>How much of your diet is processed food?</label>
+        <div class="radio-group" data-name="processed">
+          <button class="radio-btn" data-value="3">Most meals</button>
+          <button class="radio-btn" data-value="2">About half</button>
+          <button class="radio-btn" data-value="1">Some</button>
+          <button class="radio-btn" data-value="0">Very little</button>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <label>How many servings of vegetables do you eat daily?</label>
+        <div class="radio-group" data-name="vegetables">
+          <button class="radio-btn" data-value="0">0–1</button>
+          <button class="radio-btn" data-value="1">2–3</button>
+          <button class="radio-btn" data-value="2">4–5</button>
+          <button class="radio-btn" data-value="3">6+</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="App.saveStep1()">Next →</button>
+      <p class="error-msg" id="step1-error"></p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── STEP 2: KNOWLEDGE ───────────────────── -->
+  <section id="screen-step2" class="screen">
+    <div class="card-screen">
+      <div class="step-badge">Step 2 of 3</div>
+      <h2>A Little Food Science</h2>
+      <p class="card-desc">Quick questions — there are no trick answers.</p>
+
+      <div class="question-block">
+        <label>1. What does a spike in blood sugar usually cause?</label>
+        <div class="radio-group" data-name="q1">
+          <button class="radio-btn" data-value="0">Sustained energy for hours</button>
+          <button class="radio-btn" data-value="1">An energy crash after 1–2 hours</button>
+          <button class="radio-btn" data-value="0">Improved sleep quality</button>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <label>2. Which best describes ultra-processed foods?</label>
+        <div class="radio-group" data-name="q2">
+          <button class="radio-btn" data-value="0">Always high in fibre</button>
+          <button class="radio-btn" data-value="0">Naturally filling and satisfying</button>
+          <button class="radio-btn" data-value="1">Engineered to override fullness signals</button>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <label>3. What can fibre-rich vegetables support?</label>
+        <div class="radio-group" data-name="q3">
+          <button class="radio-btn" data-value="1">Stable mood and gut health</button>
+          <button class="radio-btn" data-value="0">Instant energy spikes</button>
+          <button class="radio-btn" data-value="0">Dehydration</button>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <label>4. How does eating slowly affect your body?</label>
+        <div class="radio-group" data-name="q4">
+          <button class="radio-btn" data-value="0">Makes you eat more</button>
+          <button class="radio-btn" data-value="1">Allows fullness signals to reach your brain</button>
+          <button class="radio-btn" data-value="0">Has no effect</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="App.saveStep2()">Next →</button>
+      <p class="error-msg" id="step2-error"></p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── STEP 3: AWARENESS ───────────────────── -->
+  <section id="screen-step3" class="screen">
+    <div class="card-screen">
+      <div class="step-badge">Step 3 of 3</div>
+      <h2>Body Awareness</h2>
+      <p class="card-desc">How connected do you feel to your body's signals right now?</p>
+
+      <div class="question-block">
+        <label>I notice how food affects my energy levels.</label>
+        <div class="likert-row" data-name="a1">
+          <span class="likert-label">Not at all</span>
+          <div class="likert-btns">
+            <button class="likert-btn" data-value="1">1</button>
+            <button class="likert-btn" data-value="2">2</button>
+            <button class="likert-btn" data-value="3">3</button>
+            <button class="likert-btn" data-value="4">4</button>
+            <button class="likert-btn" data-value="5">5</button>
+          </div>
+          <span class="likert-label">Very clearly</span>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <label>I can clearly feel when I am genuinely hungry.</label>
+        <div class="likert-row" data-name="a2">
+          <span class="likert-label">Not at all</span>
+          <div class="likert-btns">
+            <button class="likert-btn" data-value="1">1</button>
+            <button class="likert-btn" data-value="2">2</button>
+            <button class="likert-btn" data-value="3">3</button>
+            <button class="likert-btn" data-value="4">4</button>
+            <button class="likert-btn" data-value="5">5</button>
+          </div>
+          <span class="likert-label">Very clearly</span>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <label>I notice how food affects my mood.</label>
+        <div class="likert-row" data-name="a3">
+          <span class="likert-label">Not at all</span>
+          <div class="likert-btns">
+            <button class="likert-btn" data-value="1">1</button>
+            <button class="likert-btn" data-value="2">2</button>
+            <button class="likert-btn" data-value="3">3</button>
+            <button class="likert-btn" data-value="4">4</button>
+            <button class="likert-btn" data-value="5">5</button>
+          </div>
+          <span class="likert-label">Very clearly</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="App.saveStep3()">See My Dashboard →</button>
+      <p class="error-msg" id="step3-error"></p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── DASHBOARD ────────────────────────────── -->
+  <section id="screen-dashboard" class="screen">
+    <div class="dashboard-inner">
+      <h2>Your Snapshot</h2>
+      <div class="score-row">
+        <div class="score-card">
+          <div class="score-ring" id="js-health-ring">
+            <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="32"/><circle class="ring-fg" id="js-health-arc" cx="40" cy="40" r="32"/></svg>
+            <span class="score-num" id="js-health-score">–</span>
+          </div>
+          <p class="score-label">Food Score</p>
+        </div>
+        <div class="score-card">
+          <div class="score-ring">
+            <svg viewBox="0 0 80 80"><circle class="ring-bg" cx="40" cy="40" r="32"/><circle class="ring-fg" id="js-aware-arc" cx="40" cy="40" r="32"/></svg>
+            <span class="score-num" id="js-aware-score">–</span>
+          </div>
+          <p class="score-label">Awareness Score</p>
+        </div>
+      </div>
+
+      <p class="dashboard-message" id="js-dash-message">Start noticing the patterns between food and how you feel.</p>
+
+      <div class="dash-actions">
+        <button class="btn-primary" onclick="App.goTo('screen-checkin')">Daily Check-In</button>
+        <button class="btn-ghost" onclick="App.goTo('screen-progress')">View Progress</button>
+      </div>
+
+      <p class="dash-entries-count" id="js-entries-count"></p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── DAILY CHECK-IN ──────────────────────── -->
+  <section id="screen-checkin" class="screen">
+    <div class="card-screen">
+      <h2>Today's Check-In</h2>
+      <p class="card-desc">A moment to notice. No analysis needed — just observe.</p>
+
+      <div class="question-block">
+        <label for="ci-food">What did you eat recently?</label>
+        <textarea id="ci-food" rows="3" placeholder="e.g. pasta with salad, a chocolate bar, coffee..."></textarea>
+      </div>
+
+      <div class="question-block">
+        <label>Energy right now <span class="slider-val" id="ci-energy-val">5</span>/10</label>
+        <input type="range" min="1" max="10" value="5" id="ci-energy"
+          oninput="document.getElementById('ci-energy-val').textContent=this.value" />
+      </div>
+
+      <div class="question-block">
+        <label>Mood right now <span class="slider-val" id="ci-mood-val">5</span>/10</label>
+        <input type="range" min="1" max="10" value="5" id="ci-mood"
+          oninput="document.getElementById('ci-mood-val').textContent=this.value" />
+      </div>
+
+      <div class="question-block">
+        <label for="ci-body">How does your body feel?</label>
+        <textarea id="ci-body" rows="2" placeholder="e.g. heavy, light, bloated, energised, calm..."></textarea>
+      </div>
+
+      <button class="btn-primary" onclick="App.saveCheckin()">Save & Reflect →</button>
+      <br/>
+      <button class="btn-ghost" onclick="App.goTo('screen-dashboard')">← Back</button>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── PROGRESS ─────────────────────────────── -->
+  <section id="screen-progress" class="screen">
+    <div class="card-screen">
+      <h2>Your Journey</h2>
+      <p class="card-desc">Patterns only become visible over time.</p>
+      <div id="js-progress-list" class="progress-list"></div>
+      <div id="js-insight-block" class="insight-pattern" style="display:none"></div>
+      <button class="btn-ghost" style="margin-top:2rem" onclick="App.goTo('screen-dashboard')">← Dashboard</button>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── MODAL ────────────────────────────────── -->
+  <div id="modal-overlay" class="modal-overlay" style="display:none">
+    <div class="modal-card">
+      <p class="modal-label">A moment for you</p>
+      <p class="modal-text" id="js-modal-text"></p>
+      <button class="btn-primary" onclick="App.closeModal()">Got it</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
